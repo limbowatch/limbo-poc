@@ -26,6 +26,8 @@ At these versions, neither GitHub's reviewed database nor OSV has any other advi
 
 The same files also pin old versions with **reviewed** advisories: lodash 4.17.20, requests 2.31.0, rack 2.2.0, golang.org/x/net v0.17.0 and jackson-databind 2.9.10. Every scanner reports those, so its silence on the six packages still in limbo isn't a broken tool.
 
+A control can gain advisories in limbo too. rack's maintainers published two medium advisories on 2026-11-20 ([GHSA-mhj6-xc86-54m8](https://github.com/rack/rack/security/advisories/GHSA-mhj6-xc86-54m8), [GHSA-f7cc-57h7-qrcg](https://github.com/rack/rack/security/advisories/GHSA-f7cc-57h7-qrcg), fixed in 2.2.26), and GitHub reviewed them on 2026-12-03. In between, the workflow showed Limbowatch reporting them on rack 2.2.0. After review, they join rack's reviewed advisories, which every scanner reports. Limbowatch reads its feed, which is rebuilt once a day, so it can go on reporting an advisory for up to a day after review.
+
 ## Dependabot
 
 Dependabot alerts are on for this repository, but GitHub shows them only to its maintainers, and the workflow's token can't read them. A maintainer's snapshot from 2026-11-12, after Dependabot processed these files: **95 alerts, all on the controls** (jackson-databind 50, rack 34, lodash 4, golang.org/x/net 4, requests 3), **none for the seven advisories above**, all of them in limbo on that date. The full list is in [proof/dependabot-snapshot.json](proof/dependabot-snapshot.json). The snapshot predates mustache's review.
