@@ -1,6 +1,6 @@
 # Fixed upstream, still clean in your scanner: a proof
 
-This repository pins seven real packages at versions with a **security advisory published by the package's own maintainers**, and a **fix already released**. The advisories wait for GitHub's review, so they aren't in GitHub's reviewed Advisory Database or in OSV, and the scanners that read those databases say nothing.
+This repository pins seven real packages at versions with a **security advisory published by the package's own maintainers**, and a **fix already released**. The advisories wait for GitHub's review, so they aren't in GitHub's reviewed Advisory Database or in OSV, and the scanners that read those databases say nothing about them.
 
 Six of the seven are still waiting. The seventh, mustache's, was reviewed on 2026-11-18, 90 days after its maintainers published it. It stays here to show what review changes: the other scanners now report it, and Limbowatch, which reports only advisories in limbo, no longer does.
 
@@ -20,17 +20,17 @@ Six of the seven are still waiting. The seventh, mustache's, was reviewed on 202
 
 Check it yourself: each "Maintainers' advisory" link opens the published advisory. The "GitHub Advisory Database" link gives a 404 page until GitHub reviews it; a reviewed one, such as [lodash's GHSA-35jh-r3h4-6jhm](https://github.com/advisories/GHSA-35jh-r3h4-6jhm), opens. The OSV link returns "not found" until OSV imports it. mustache's links show both after review. Dependabot alerts only on advisories in GitHub's reviewed database.
 
-At these versions, neither GitHub's reviewed database nor OSV has any other advisory, so no scanner points people to the fix by another route.
+For five of the six still in limbo, neither GitHub's reviewed database nor OSV has any other advisory at these versions, so no scanner points people to the fix by another route. nats-server is the exception: between 2026-11-19 and 2026-12-01 GitHub reviewed seven other advisories that affect v2.12.6, fixed on its line in v2.12.8 to v2.12.12. Scanners that read those databases, such as OSV-Scanner, now report them, and upgrading for them also fixes GHSA-38x3-76xf-cq45, fixed in v2.12.7. They still don't report GHSA-38x3-76xf-cq45 itself.
 
 ## Controls
 
-The same files also pin old versions with **reviewed** advisories: lodash 4.17.20, requests 2.31.0, rack 2.2.0, golang.org/x/net v0.17.0 and jackson-databind 2.9.10. Every scanner reports those, so its silence on the six packages still in limbo isn't a broken tool.
+The same files also pin old versions with **reviewed** advisories: lodash 4.17.20, requests 2.31.0, rack 2.2.0, golang.org/x/net v0.17.0 and jackson-databind 2.9.10. Every scanner reports those, so its silence on the six advisories still in limbo isn't a broken tool.
 
 A control can gain advisories in limbo too. rack's maintainers published two medium advisories on 2026-11-20 ([GHSA-mhj6-xc86-54m8](https://github.com/rack/rack/security/advisories/GHSA-mhj6-xc86-54m8), [GHSA-f7cc-57h7-qrcg](https://github.com/rack/rack/security/advisories/GHSA-f7cc-57h7-qrcg), fixed in 2.2.26), and GitHub reviewed them on 2026-12-03. In between, the workflow showed Limbowatch reporting them on rack 2.2.0. After review, they join rack's reviewed advisories, which every scanner reports. Limbowatch reads its feed, which is rebuilt once a day, so it can go on reporting an advisory for up to a day after review.
 
 ## Dependabot
 
-Dependabot alerts are on for this repository, but GitHub shows them only to its maintainers, and the workflow's token can't read them. A maintainer's snapshot from 2026-11-12, after Dependabot processed these files: **95 alerts, all on the controls** (jackson-databind 50, rack 34, lodash 4, golang.org/x/net 4, requests 3), **none for the seven advisories above**, all of them in limbo on that date. The full list is in [proof/dependabot-snapshot.json](proof/dependabot-snapshot.json). The snapshot predates mustache's review.
+Dependabot alerts are on for this repository, but GitHub shows them only to its maintainers, and the workflow's token can't read them. A maintainer's snapshot from 2026-11-12, after Dependabot processed these files: **95 alerts, all on the controls** (jackson-databind 50, rack 34, lodash 4, golang.org/x/net 4, requests 3), **none for the seven advisories above**, all of them in limbo on that date. The full list is in [proof/dependabot-snapshot.json](proof/dependabot-snapshot.json). The snapshot predates mustache's review and nats-server's seven reviewed advisories.
 
 ## One scanner that does see one still in limbo
 
